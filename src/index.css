@@ -1,0 +1,267 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================
+   VANHIAM — Luxury Fashion
+   Design tokens locked from
+   the approved Homepage PDF.
+   ============================ */
+:root {
+    /* warm cream/yellow palette extracted from PDF */
+    --v-bg: #faf5ec;
+    --v-bg-soft: #fef9e7;
+    --v-bg-peach: #f3e4d3;
+    --v-bg-warm: #f7eddd;
+    --v-card: #ffffff;
+    --v-ink: #1a1a1a;
+    --v-ink-soft: #3a3a3a;
+    --v-muted: #6b6b6b;
+    --v-line: #e9dfcf;
+    --v-line-soft: #f0e8d8;
+    --v-gold: #d4a544;
+    --v-gold-bright: #f6c754;
+    --v-rust: #b35a2a;
+
+    --v-display: "Fraunces", "Times New Roman", serif;
+    --v-serif: "Fraunces", "Times New Roman", serif;
+    --v-sans: "Work Sans", Helvetica, Arial, sans-serif;
+    --font-primary: "Work Sans", Helvetica, Arial, sans-serif;
+    --font-display: "Fraunces", "Times New Roman", serif;
+
+    /* Unified rounded-corner token (matches Figma category tiles) */
+    --radius-card: 18px;
+    --radius-card-sm: 12px;
+
+    --v-ease: cubic-bezier(0.65, 0.05, 0.36, 1);
+    --v-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* shadcn */
+    --background: 38 50% 95%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 0 0% 10%;
+    --primary-foreground: 38 50% 95%;
+    --secondary: 38 35% 90%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 38 25% 92%;
+    --muted-foreground: 0 0% 42%;
+    --accent: 42 80% 62%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 38 25% 85%;
+    --input: 38 25% 85%;
+    --ring: 0 0% 10%;
+    --radius: 0.25rem;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--v-bg);
+    color: var(--v-ink);
+    font-family: var(--v-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Keep horizontal scrollbars away without breaking position: sticky on descendants. */
+body {
+    overflow-x: clip;
+}
+
+body {
+    font-size: 15px;
+    line-height: 1.55;
+    letter-spacing: 0.005em;
+}
+
+::selection {
+    background: var(--v-gold-bright);
+    color: var(--v-ink);
+}
+
+/* typographic system */
+.v-display {
+    font-family: var(--v-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+}
+
+.v-eyebrow {
+    font-family: var(--v-sans);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 11px;
+}
+
+.v-nav {
+    font-family: var(--v-sans);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.v-script {
+    font-family: var(--v-serif);
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* utility */
+.v-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+@media (max-width: 768px) {
+    .v-container {
+        padding: 0 20px;
+    }
+}
+
+.v-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--v-ink);
+    color: var(--v-bg);
+    padding: 16px 36px;
+    border-radius: 999px;
+    font-family: var(--v-sans);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    text-decoration: none;
+    transition:
+        background 0.4s var(--v-ease),
+        transform 0.4s var(--v-ease),
+        color 0.4s var(--v-ease);
+    cursor: pointer;
+    border: none;
+}
+
+.v-cta:hover {
+    background: var(--v-gold);
+    color: var(--v-ink);
+    transform: translateY(-1px);
+}
+
+.v-cta-ghost {
+    background: transparent;
+    color: var(--v-ink);
+    border: 1px solid var(--v-ink);
+}
+.v-cta-ghost:hover {
+    background: var(--v-ink);
+    color: var(--v-bg);
+}
+
+/* grain overlay */
+.v-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* marquee */
+@keyframes v-marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+.v-marquee-track {
+    display: inline-flex;
+    white-space: nowrap;
+    animation: v-marquee 38s linear infinite;
+    will-change: transform;
+}
+
+/* underline link reveal */
+.v-link {
+    position: relative;
+    display: inline-block;
+    color: inherit;
+    text-decoration: none;
+    padding-bottom: 2px;
+}
+.v-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform-origin: right center;
+    transform: scaleX(0);
+    transition: transform 0.55s var(--v-ease-out);
+}
+.v-link:hover::after {
+    transform-origin: left center;
+    transform: scaleX(1);
+}
+
+/* scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--v-bg);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--v-line);
+    border-radius: 4px;
+}
+
+/* image lift */
+.v-img-lift {
+    overflow: hidden;
+}
+.v-img-lift img {
+    transition: transform 1.4s var(--v-ease-out);
+}
+.v-img-lift:hover img {
+    transform: scale(1.05);
+}
+
+/* hide horizontal scrollbars on touch scrollers */
+.v-no-scroll::-webkit-scrollbar {
+    display: none;
+}
+.v-no-scroll {
+    scrollbar-width: none;
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+}

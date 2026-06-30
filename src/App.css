@@ -1,0 +1,97 @@
+/* Vanhiam — application-level styles */
+
+.v-page-fade {
+    animation: v-page-in 0.7s var(--v-ease-out) both;
+}
+
+@keyframes v-page-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* hero ambient breathing */
+@keyframes v-breathe {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.03);
+    }
+}
+.v-breathe {
+    animation: v-breathe 18s ease-in-out infinite;
+}
+
+/* product card hover swap */
+.v-card-swap .v-card-back {
+    opacity: 0;
+    transform: scale(1.04);
+    transition:
+        opacity 0.7s var(--v-ease-out),
+        transform 1.2s var(--v-ease-out);
+}
+.v-card-swap:hover .v-card-back {
+    opacity: 1;
+    transform: scale(1);
+}
+.v-card-swap .v-card-front {
+    transition: opacity 0.7s var(--v-ease-out);
+}
+.v-card-swap:hover .v-card-front {
+    opacity: 0;
+}
+
+/* before/after slider */
+.v-ba-clip {
+    clip-path: inset(0 var(--ba-clip, 50%) 0 0);
+}
+
+/* Standard card radius applied to all banner, product, category and tile imagery */
+.v-img-lift,
+.v-card-swap > a > div,
+[data-testid^="seasons-best-card-"] > a > div,
+[data-testid^="latest-card-"],
+[data-testid^="search-overlay-results"] > a > div {
+    border-radius: var(--radius-card);
+}
+
+/* Tarun Tahiliani–style nav hover: scaleX underline + soft color shift */
+nav[data-testid="site-nav"] > a {
+    position: relative;
+}
+nav[data-testid="site-nav"] > a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform .35s cubic-bezier(.22,1,.36,1), background .35s ease;
+}
+nav[data-testid="site-nav"] > a:hover::after {
+    transform: scaleX(1);
+}
+nav[data-testid="site-nav"] > a:hover {
+    color: var(--v-rust);
+}
+    transform-origin: top center;
+    animation: v-mega-in 0.35s var(--v-ease-out) both;
+}
+@keyframes v-mega-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scaleY(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+    }
+}
